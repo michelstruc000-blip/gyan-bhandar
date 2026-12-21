@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>জ্ঞানভাণ্ডার — আধুনিক বাংলা নলেজ হাব</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --accent: #f59e0b;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #273449;
+      --primary: #2dd4bf;
+      --primary-hover: #14b8a6;
+      --accent: #fbbf24;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hind Siliguri", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.28);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0b1120;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .btn-primary {
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+
+    /* Search Bar */
+    .search-box {
+      max-width: 580px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px 20px 15px 46px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      box-shadow: var(--shadow);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    /* Filter Tabs */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 30px 0 28px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill:hover,
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .pill.active {
+      color: #0b1120;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px;
+      padding-bottom: 60px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cat-badge {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+
+    .save-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .save-btn.saved {
+      color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .read-link {
+      color: var(--primary);
+      font-weight: 600;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: min(640px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal h2 {
+      font-size: 1.5rem;
+      margin: 10px 0 14px;
+      line-height: 1.3;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin-bottom: 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 600px) {
+      .nav-actions .label {
+        display: none;
+      }
+      .hero {
+        padding-top: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-badge">জ্ঞা</span>
+        <span>জ্ঞানভাণ্ডার</span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn" id="savedFilterBtn" title="সংরক্ষিত লেখা">
+          <span>★</span>
+          <span class="label">সংরক্ষিত (<span id="savedCount">0</span>)</span>
+        </button>
+        <button class="btn" id="themeToggle" aria-label="থিম পরিবর্তন করুন">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-tag">নতুন সংস্করণ ২০২৬</span>
+      <h1>শিখুন, জানুন ও নিজেকে আপডেট রাখুন</h1>
+      <p>প্রযুক্তি, বিজ্ঞান, ইতিহাস, স্বাস্থ্য ও ক্যারিয়ার বিষয়ক বাছাইকৃত বাংলা আর্টিকেল ও গাইড—এক জায়গায়।</p>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="যেকোনো বিষয় লিখে খুঁজুন... (যেমন: AI, বিজ্ঞান, ইতিহাস)" />
+      </div>
+
+      <div class="filters" id="filterBar">
+        <button class="pill active" data-cat="সব">সব</button>
+        <button class="pill" data-cat="প্রযুক্তি">প্রযুক্তি</button>
+        <button class="pill" data-cat="বিজ্ঞান">বিজ্ঞান</button>
+        <button class="pill" data-cat="ইতিহাস">ইতিহাস</button>
+        <button class="pill" data-cat="স্বাস্থ্য">স্বাস্থ্য</button>
+        <button class="pill" data-cat="ক্যারিয়ার">ক্যারিয়ার</button>
+      </div>
+    </section>
+
+    <section class="grid" id="articlesGrid"></section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <span class="cat-badge" id="modalCat"></span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalContent"></p>
+      <div class="card-footer">
+        <span id="modalMeta"></span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      © ২০২৬ <strong>জ্ঞানভাণ্ডার</strong> — আধুনিক বাংলা নলেজ প্ল্যাটফর্ম।
+    </div>
+  </footer>
+
+  <script>
+    const articles = [
+      {
+        id: 1,
+        title: "দৈনন্দিন কাজে আর্টিফিশিয়াল ইন্টেলিজেন্স (AI) ব্যবহারের সহজ উপায়",
+        cat: "প্রযুক্তি",
+        time: "৪ মিনিট পড়া",
+        summary: "ইমেইল লেখা থেকে শুরু করে ডাটা বিশ্লেষণ—কীভাবে AI আপনার সময় বাঁচিয়ে কাজের গতি বাড়াতে পারে।",
+        content: "বর্তমানে এআই টুলগুলো আমাদের দৈনন্দিন কাজের অপরিহার্য অংশ হয়ে উঠেছে। সঠিক প্রম্পট ব্যবহার করে আপনি সহজেই রিপোর্ট তৈরি, প্রেজেন্টেশন আউটলাইন, কোডিং ডিবাগিং এবং কনটেন্ট রিসার্চ করতে পারেন। তবে চূড়ান্ত তথ্য অবশ্যই নিজে যাচাই করে নেওয়া উচিত।"
+      },
+      {
+        id: 2,
+        title: "সৌরশক্তি ও নবায়নযোগ্য জ্বালানির ভবিষ্যৎ",
+        cat: "বিজ্ঞান",
+        time: "৫ মিনিট পড়া",
+        summary: "জীবাশ্ম জ্বালানির বিকল্প হিসেবে আধুনিক সোলার প্যানেল ও ব্যাটারি স্টোরেজ প্রযুক্তি যেভাবে বদলে যাচ্ছে।",
+        content: "বিশ্বজুড়ে কার্বন নিঃসরণ কমাতে নবায়নযোগ্য জ্বালানির ব্যবহার দ্রুত বাড়ছে। উচ্চ দক্ষতার সোলার প্যানেল এবং সাশ্রয়ী লিথিয়াম-আয়ন ব্যাটারির কারণে এখন বাসাবাড়ি ও বাণিজ্যিক ভবনেও নিরবচ্ছিন্ন সৌরবিদ্যুৎ ব্যবহার করা সহজ হয়েছে।"
+      },
+      {
+        id: 3,
+        title: "বাংলার ঐতিহ্যবাহী স্থাপত্য ও আধুনিক নগরায়ণ",
+        cat: "ইতিহাস",
+        time: "৬ মিনিট পড়া",
+        summary: "মোগল ও সুলতানি আমলের স্থাপত্যশৈলী কীভাবে আজকের টেকসই ও পরিবেশবান্ধব ডিজাইনে প্রভাব ফেলছে।",
+        content: "প্রাচীন বাংলার স্থাপত্যে প্রাকৃতিক আলো-বাতাস চলাচল ও তাপ নিয়ন্ত্রণের অসাধারণ কৌশল ব্যবহার করা হতো। লাল ইটের গাঁথুনি, খোলা বারান্দা এবং উঁচু ছাদের মতো ধারণাগুলো আজকের আধুনিক গ্রিন বিল্ডিং ডিজাইনেও সমানভাবে প্রাসঙ্গিক।"
+      },
+      {
+        id: 4,
+        title: "ঘুমের মান ভালো করার ৫টি বিজ্ঞানসম্মত অভ্যাস",
+        cat: "স্বাস্থ্য",
+        time: "৩ মিনিট পড়া",
+        summary: "মনোযোগ ও কর্মক্ষমতা বাড়াতে প্রতিদিন নির্দিষ্ট সময়ে ঘুম এবং স্ক্রিন টাইম কমানোর কার্যকর কৌশল।",
+        content: "সুস্থ জীবনযাপনের জন্য প্রতিদিন ৭–৮ ঘণ্টা গভীর ঘুম অত্যন্ত জরুরি। ঘুমানোর অন্তত ১ ঘণ্টা আগে মোবাইল স্ক্রিন থেকে দূরে থাকা, ঘরের আলো কমিয়ে আনা এবং প্রতিদিন একই সময়ে ঘুমাতে যাওয়ার অভ্যাস ঘুমের মান অনেক বাড়িয়ে দেয়।"
+      },
+      {
+        id: 5,
+        title: "ডিজিটাল মার্কেটিং ও পার্সোনাল ব্র্যান্ডিং গাইড",
+        cat: "ক্যারিয়ার",
+        time: "৫ মিনিট পড়া",
+        summary: "সঠিক কনটেন্ট স্ট্র্যাটেজি ও SEO ব্যবহার করে অনলাইনে নিজের বা প্রতিষ্ঠানের পরিচিতি বাড়ানোর উপায়।",
+        content: "প্রতিযোগিতামূলক বাজারে টিকে থাকতে হলে নিয়মিত মানসম্মত কনটেন্ট তৈরি করা এবং অডিয়েন্সের চাহিদা বোঝা সবচেয়ে গুরুত্বপূর্ণ। পরিষ্কার ভিজ্যুয়াল, আকর্ষণীয় শিরোনাম ও ধারাবাহিক উপস্থিতি আপনার ব্র্যান্ডকে দ্রুত এগিয়ে নিয়ে যাবে।"
+      },
+      {
+        id: 6,
+        title: "সফল সময় ব্যবস্থাপনার পমোডোরো কৌশল",
+        cat: "ক্যারিয়ার",
+        time: "৩ মিনিট পড়া",
+        summary: "একটানা ক্লান্ত না হয়ে ২৫ মিনিট গভীর মনোযোগে কাজ করার জনপ্রিয় ও কার্যকর পদ্ধতি।",
+        content: "পমোডোরো টেকনিকে প্রতিটি কাজকে ২৫ মিনিটের ব্লকে ভাগ করা হয় এবং প্রতি ব্লকের পর ৫ মিনিটের ছোট বিরতি নেওয়া হয়। এতে মস্তিষ্ক সতেজ থাকে এবং দীর্ঘ সময় ধরে কাজের প্রতি মনোযোগ ধরে রাখা সহজ হয়।"
+      }
+    ];
+
+    let activeCat = "সব";
+    let showSavedOnly = false;
+    let savedIds = JSON.parse(localStorage.getItem("gb_saved") || "[]");
+
+    const grid = document.getElementById("articlesGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterBar = document.getElementById("filterBar");
+    const savedCountEl = document.getElementById("savedCount");
+    const savedFilterBtn = document.getElementById("savedFilterBtn");
+    const themeToggle = document.getElementById("themeToggle");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+
+    function updateSavedCount() {
+      savedCountEl.textContent = savedIds.length;
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = articles.filter(item => {
+        const matchCat = activeCat === "সব" || item.cat === activeCat;
+        const matchSaved = !showSavedOnly || savedIds.includes(item.id);
+        const matchSearch = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.cat.toLowerCase().includes(q);
+        return matchCat && matchSaved && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">কোনো লেখা পাওয়া যায়নি। অন্য কোনো শব্দ বা ক্যাটাগরি দিয়ে চেষ্টা করুন।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isSaved = savedIds.includes(item.id);
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="cat-badge">${item.cat}</span>
+              <button class="save-btn ${isSaved ? "saved" : ""}" data-save="${item.id}" title="সংরক্ষণ করুন">
+                ${isSaved ? "★" : "☆"}
+              </button>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.summary}</p>
+            <div class="card-footer">
+              <span>${item.time}</span>
+              <button class="read-link" data-open="${item.id}">আরও পড়ুন →</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    filterBar.addEventListener("click", e => {
+      if (!e.target.matches(".pill")) return;
+      showSavedOnly = false;
+      savedFilterBtn.classList.remove("btn-primary");
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCat = e.target.dataset.cat;
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+
+    savedFilterBtn.addEventListener("click", () => {
+      showSavedOnly = !showSavedOnly;
+      savedFilterBtn.classList.toggle("btn-primary", showSavedOnly);
+      render();
+    });
+
+    grid.addEventListener("click", e => {
+      const saveId = e.target.dataset.save;
+      const openId = e.target.dataset.open;
+
+      if (saveId) {
+        const id = Number(saveId);
+        if (savedIds.includes(id)) {
+          savedIds = savedIds.filter(x => x !== id);
+        } else {
+          savedIds.push(id);
+        }
+        localStorage.setItem("gb_saved", JSON.stringify(savedIds));
+        updateSavedCount();
+        render();
+      }
+
+      if (openId) {
+        const art = articles.find(x => x.id === Number(openId));
+        if (!art) return;
+        document.getElementById("modalCat").textContent = art.cat;
+        document.getElementById("modalTitle").textContent = art.title;
+        document.getElementById("modalContent").textContent = art.content;
+        document.getElementById("modalMeta").textContent = art.time;
+        modalBackdrop.classList.add("open");
+      }
+    });
+
+    modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    // Theme Toggle
+    const savedTheme = localStorage.getItem("gb_theme") || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeToggle.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("gb_theme", next);
+      themeToggle.textContent = next === "dark" ? "☀️" : "🌙";
+    });
+
+    updateSavedCount();
+    render();
+  </script>
+</body>
+</html>
